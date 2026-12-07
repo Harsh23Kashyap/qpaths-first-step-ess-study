@@ -1,0 +1,384 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "validation_records": [
+  "amendment-2-validation.json"
+ ],
+ "documented_edits": [
+  {
+   "record": "amendment-2-validation.json",
+   "file": "AMENDMENT-2.md",
+   "note": "One edit after the second record was written: the alg1 vs geo, Sonar, upper bound in the sensitivity table read 1.391 and now reads 1.390"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Setting: Bayesian logistic regression on Pima (768 rows) and Sonar (208 rows), 10^4 particles, a fixed linear schedule with 10 temperatures, and M = 1 or M = 5 Metropolis moves per temperature.",
+   "label": "actual local execution",
+   "evidence": [
+    "PROTOCOL.md#Data",
+    "PROTOCOL.md#Methods",
+    "src/eval_plan.json"
+   ],
+   "display_values": [
+    "768",
+    "208",
+    "10^4",
+    "10",
+    "1",
+    "5"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "On Pima, a rule that picks q from the first step's effective sample size had a higher error than the grid-selected q: mean log error ratio 0.420 over 232 seed clusters, 95 percent interval 0.349 to 0.490, an error ratio of 1.52.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/eval/run-1/analysis.json#/contrasts/primary fsess vs grid",
+    "results/amendment-2-validation.json#/recomputed/primary_endpoint",
+    "results/rerun.json#/primary"
+   ],
+   "display_values": [
+    "0.420",
+    "232",
+    "95",
+    "0.349",
+    "0.490",
+    "1.52"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The sealed target was an upper bound below ln 1.25 = 0.223. It was missed, and by the protocol's decision rule the result is a loss.",
+   "label": "clean rerun",
+   "evidence": [
+    "PROTOCOL.md#Primary endpoint",
+    "results/eval/run-1/analysis.json#/contrasts/primary fsess vs grid/decision",
+    "results/rerun.json#/primary/decision_rerun"
+   ],
+   "display_values": [
+    "1.25",
+    "0.223"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "185 of 232 clusters differ by at least ln 1.25, and the interval half-width is 0.070, inside the 0.15 precision floor.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/eval/run-1/analysis.json#/contrasts/primary fsess vs grid/n_discordant",
+    "results/amendment-2-validation.json#/checks",
+    "PROTOCOL.md#Analysis plan"
+   ],
+   "display_values": [
+    "185",
+    "232",
+    "1.25",
+    "0.070",
+    "0.15"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Median error on Pima at M = 1 and M = 5: grid 10.27 and 4.36, the rule 12.89 and 7.83, the paper's Algorithm 1 60.60 and 29.70, the geometric path 162.48 and 162.48 (232 runs per cell).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/eval/run-1/analysis.json#/cells",
+    "results/rerun.json"
+   ],
+   "display_values": [
+    "1",
+    "5",
+    "10.27",
+    "4.36",
+    "12.89",
+    "7.83",
+    "60.60",
+    "29.70",
+    "162.48",
+    "232"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Against the paper's Algorithm 1, which uses the same initial particles, the rule's error ratio is 0.20 on Pima (232 clusters) and 1.63 on Sonar (60 clusters), in this library environment only.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/eval/run-1/analysis.json#/contrasts/fsess vs alg1 pima",
+    "results/eval/run-1/analysis.json#/contrasts/fsess vs alg1 sonar",
+    "AMENDMENT-1.md#Changes to the claims"
+   ],
+   "display_values": [
+    "1",
+    "0.20",
+    "232",
+    "1.63",
+    "60"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The rule held the median first-step ESS fraction at 0.5000 over 464 Pima runs, against 0.00027 for the grid q, but its median minimum ESS fraction over the 9 steps was 0.033 at M = 1, so the collapse moved to a later step.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/eval/run-1/analysis.json#/cells/pima M1 fsess",
+    "results/eval/run-1/analysis.json#/cells/pima M1 q:2.6842105263157894",
+    "results/amendment-2-validation.json#/checks"
+   ],
+   "display_values": [
+    "0.5000",
+    "464",
+    "0.00027",
+    "9",
+    "0.033",
+    "1"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "On Sonar (60 clusters) the rule's error ratio over the grid q is 1.25, with the log ratio's 95 percent interval at 0.165 to 0.288.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/eval/run-1/analysis.json#/contrasts/fsess vs grid sonar"
+   ],
+   "display_values": [
+    "60",
+    "1.25",
+    "95",
+    "0.165",
+    "0.288"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "The first validation failed because 30 evaluation results had been computed and seen before the seal. Without the 9 affected Pima clusters the result is 0.417 over 223 clusters, interval 0.344 to 0.490, still a loss.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/passed",
+    "AMENDMENT-2.md#What happened",
+    "results/amendment-2-validation.json#/recomputed/without_exposed_clusters/primary fsess vs grid"
+   ],
+   "display_values": [
+    "30",
+    "9",
+    "0.417",
+    "223",
+    "0.344",
+    "0.490"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A second validation passed 17 of 17 checks and rejected 11 of 11 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/amendment-2-validation.json#/checks",
+    "results/amendment-2-validation.json#/corruption_tests",
+    "results/validation-disposition.json"
+   ],
+   "display_values": [
+    "17",
+    "11"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "A clean rerun of all 2,336 runs matched exactly, with a maximum log Z gap of 0.0.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/n_runs_compared",
+    "results/rerun.json#/max_log_z_gap",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "2,336",
+    "0.0"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "Replaying four Table 1 cells at the released seeds, the q-path cells came close (Pima 10.76 against 10.77; Sonar 82.27 against 93.33) and the geometric cells did not (Pima 161.09 against 79.02; Sonar 45.58 against 228.70).",
+   "label": "released-output replay",
+   "evidence": [
+    "results/baseline/replay-1/summary.json#/cells",
+    "BASELINE_FIDELITY.md#Verdict"
+   ],
+   "display_values": [
+    "1",
+    "10.76",
+    "10.77",
+    "82.27",
+    "93.33",
+    "161.09",
+    "79.02",
+    "45.58",
+    "228.70"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "In a 2021-era library stack, 3 released Sonar runs landed within 0.12 to 1.01 of the released log Z, against 235 to 381 in the current stack; which component matters was not isolated.",
+   "label": "authored diagnostic",
+   "evidence": [
+    "results/baseline/investigation-1/summary.json#/stacks",
+    "AMENDMENT-1.md#Older library stack (Failure handling, item 2)"
+   ],
+   "display_values": [
+    "2021",
+    "3",
+    "0.12",
+    "1.01",
+    "235",
+    "381"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "In this environment the geometric path has the lowest error on Sonar (grid over geometric error ratio 3.71, 60 clusters), where the paper's Table 1 has the grid lower; we read this as a difference in library setup, not a statement about the paper's rows.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/eval/run-1/analysis.json#/contrasts/grid vs geo sonar",
+    "AMENDMENT-1.md#Changes to the claims"
+   ],
+   "display_values": [
+    "3.71",
+    "60",
+    "1"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "Not run: a 2021-era replay of the four Table 1 cells, isolating the library component, the LIN-3 and adaptive-schedule rows, and recomputing the ground truth.",
+   "label": "unrun",
+   "evidence": [
+    "AMENDMENT-1.md#Unrun",
+    "PROTOCOL.md#Unrun"
+   ],
+   "display_values": [
+    "2021",
+    "1",
+    "3"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "pima-rule-grid",
+   "dataset": "pima",
+   "treatment": "fsess",
+   "control": "grid",
+   "treatment_name": "our rule (first-step ESS)",
+   "control_name": "grid-selected q",
+   "n_clusters": "232",
+   "ratio": "1.52",
+   "direction": "higher error than the control",
+   "claim_ids": [
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "analysis_key": "primary fsess vs grid",
+   "mean_log_ratio": "0.420",
+   "ci95": [
+    "0.349",
+    "0.490"
+   ]
+  },
+  {
+   "id": "pima-rule-alg1",
+   "dataset": "pima",
+   "treatment": "fsess",
+   "control": "alg1",
+   "treatment_name": "our rule (first-step ESS)",
+   "control_name": "the paper's Algorithm 1",
+   "n_clusters": "232",
+   "ratio": "0.20",
+   "direction": "lower error than the control",
+   "claim_ids": [
+    "C6"
+   ],
+   "analysis_key": "fsess vs alg1 pima"
+  },
+  {
+   "id": "sonar-rule-grid",
+   "dataset": "sonar",
+   "treatment": "fsess",
+   "control": "grid",
+   "treatment_name": "our rule (first-step ESS)",
+   "control_name": "grid-selected q",
+   "n_clusters": "60",
+   "ratio": "1.25",
+   "direction": "higher error than the control",
+   "claim_ids": [
+    "C8"
+   ],
+   "analysis_key": "fsess vs grid sonar",
+   "ci95": [
+    "0.165",
+    "0.288"
+   ]
+  },
+  {
+   "id": "sonar-rule-alg1",
+   "dataset": "sonar",
+   "treatment": "fsess",
+   "control": "alg1",
+   "treatment_name": "our rule (first-step ESS)",
+   "control_name": "the paper's Algorithm 1",
+   "n_clusters": "60",
+   "ratio": "1.63",
+   "direction": "higher error than the control",
+   "claim_ids": [
+    "C6"
+   ],
+   "analysis_key": "fsess vs alg1 sonar"
+  },
+  {
+   "id": "sonar-grid-geo",
+   "dataset": "sonar",
+   "treatment": "grid",
+   "control": "geo",
+   "treatment_name": "grid-selected q",
+   "control_name": "geometric path",
+   "n_clusters": "60",
+   "ratio": "3.71",
+   "direction": "higher error than the control",
+   "claim_ids": [
+    "C14"
+   ],
+   "analysis_key": "grid vs geo sonar"
+  }
+ ],
+ "pima_medians": {
+  "n_per_cell": "232",
+  "claim_id": "C5",
+  "rows": [
+   {
+    "arm": "geo",
+    "name": "geometric path",
+    "m1": "162.48",
+    "m5": "162.48"
+   },
+   {
+    "arm": "alg1",
+    "name": "the paper's Algorithm 1",
+    "m1": "60.60",
+    "m5": "29.70"
+   },
+   {
+    "arm": "fsess",
+    "name": "our rule (first-step ESS)",
+    "m1": "12.89",
+    "m5": "7.83"
+   },
+   {
+    "arm": "grid",
+    "name": "grid-selected q",
+    "m1": "10.27",
+    "m5": "4.36"
+   }
+  ]
+ },
+ "data_sha256": "41b91a40ac97f1809c030a1127416bc2839832d5b8108732fbf7c6f07e9fcdb0"
+}

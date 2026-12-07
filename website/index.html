@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Choosing q for a q-path from the first annealing step</title>
+  <meta name="description" content="A replay of the q-paths paper's linear-schedule results and a measured test of a rule that sets q from the first step's effective sample size.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Replication and extension record, q-paths (UAI 2021)</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded. The file may be missing or damaged, or the connection dropped. Nothing on this page is shown without it.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="first" aria-labelledby="title">
+        <div class="first-text">
+          <h1 id="title">Choosing q for a <span class="nb">q-path</span> from the first annealing step</h1>
+          <p class="question">Question: can q be set before the run, from the initial particles alone, and give the same error as the q that the paper picks from a grid?</p>
+          <h2>What the paper reported: Table 1, linear schedule, one move per temperature</h2>
+          <p>A q-path at the grid-selected q had a median error of 10.77 on Pima against 79.02 for the geometric path, and 93.33 on Sonar against 228.70, over 10 seeds with 10^4 particles.</p>
+          <h2>What we found on Pima: our rule against the grid-selected q, 232 seed clusters</h2>
+          <p>Our rule had the higher error: an error ratio of 1.52, mean log ratio 0.420, 95 percent interval 0.349 to 0.490. The sealed target was an upper bound below ln 1.25 = 0.223, so by the decision rule the result is a loss.</p>
+        </div>
+        <aside class="first-side" aria-label="Schedule, control and saved case">
+          <figure class="stair-figure">
+            <div id="stair-hero" class="stair" aria-hidden="true"></div>
+            <figcaption>The schedule we ran: fixed and linear, 10 temperatures, with M = 1 or M = 5 Metropolis moves at each.</figcaption>
+          </figure>
+          <h2>Control beside it: median error on Pima, 232 runs per cell</h2>
+          <dl class="pair-list figures">
+            <dt>Grid-selected q</dt><dd>10.27 at M = 1, 4.36 at M = 5</dd>
+            <dt>Our rule</dt><dd>12.89 at M = 1, 7.83 at M = 5</dd>
+          </dl>
+          <div class="saved">
+            <h2>Saved case: Pima, our rule against the grid-selected q</h2>
+            <p>232 seed clusters, error ratio 1.52, a loss. Open it on the bench to see its evidence, compare it with Sonar and export it.</p>
+            <button id="open-case" type="button">Open this case on the bench</button>
+          </div>
+        </aside>
+      </section>
+
+      <details id="paper" class="disclosure">
+        <summary>The paper and how close our replay came</summary>
+        <div class="body">
+          <h2>What the paper set out to do</h2>
+          <p>Annealed importance sampling and sequential Monte Carlo estimate a marginal likelihood by moving particles from the prior to the posterior through a chain of intermediate densities. The usual chain is the geometric path, a weighted geometric average of the two end densities. The paper asks whether other averages give better estimates, and proposes q-paths for that.</p>
+          <h2>The method in plain terms</h2>
+          <p>A q-path replaces the geometric average with a power mean of the two densities. One parameter, q, sets the power: one end of the family is the arithmetic mixture of the two densities, and as q approaches 1 the path becomes the geometric one. The paper's Algorithm 1 chooses q and the first temperature from the initial particles by targeting an effective sample size. Table 1 compares three columns on Bayesian logistic regression: the geometric path, Algorithm 1, and the best q from a grid, chosen against the ground truth.</p>
+          <h2>Our replay of four Table 1 cells: linear schedule, one move per temperature, released seeds</h2>
+          <p>We ran the authors' code at commit 6cdf838 on the released seeds. The q-path cells came close: Pima 10.76 against the paper's 10.77, Sonar 82.27 against 93.33. The geometric cells did not: Pima 161.09 against 79.02, Sonar 45.58 against 228.70.</p>
+          <h2>What we think moved the geometric cells: the library setup, tested on 3 released Sonar runs</h2>
+          <p>We read the gap as a difference in library setup, so far tested on 3 released Sonar runs only: in a 2021-era stack they landed within 0.12 to 1.01 of the released log Z, against 235 to 381 in our current stack. Which library component matters was not isolated.</p>
+        </div>
+      </details>
+
+      <details id="extension" class="disclosure">
+        <summary>Our extension: a first-step rule for q</summary>
+        <div class="body">
+          <h2>The rule we tested</h2>
+          <p>Before the run, and from the initial particles only, the rule picks the q that keeps half the particles effective at the first step of the q-path. We compared it with the grid-selected q from the paper's released results and with the paper's Algorithm 1, which uses the same initial particles.</p>
+          <h2>Pima, the primary cohort: 232 seed clusters</h2>
+          <p>Error ratio 1.52 over the grid-selected q, mean log ratio 0.420, 95 percent interval 0.349 to 0.490, a loss. 185 of 232 clusters differ by at least ln 1.25, and the interval half-width is 0.070, inside the 0.15 precision floor.</p>
+          <h2>Particle survival on Pima: the first step and the 9 steps</h2>
+          <p>The rule held the median first-step ESS fraction at 0.5000 over 464 runs, against 0.00027 for the grid q. Its median minimum ESS fraction over the 9 steps was 0.033 at M = 1, so the collapse moved to a later step.</p>
+          <h2>Sonar, the secondary cohort: 60 seed clusters</h2>
+          <p>Error ratio 1.25 over the grid-selected q, with the log ratio's 95 percent interval at 0.165 to 0.288, also a loss.</p>
+          <h2>Against the paper's Algorithm 1: Pima and Sonar, this library setup only</h2>
+          <p>Error ratio 0.20 on Pima over 232 clusters, where the rule has the lower error, and 1.63 on Sonar over 60 clusters, where it has the higher error.</p>
+          <h2>Checks on these numbers: validation and a clean rerun of 2,336 runs</h2>
+          <p>The first validation failed because 30 evaluation results had been computed and seen before the seal. Without the 9 affected Pima clusters the primary result is 0.417 over 223 clusters, interval 0.344 to 0.490, still a loss. A second validation passed 17 of 17 checks and rejected 11 of 11 planted corruptions. A clean rerun of all 2,336 runs matched exactly, with a maximum log Z gap of 0.0.</p>
+        </div>
+      </details>
+
+      <details id="bench" class="disclosure" open>
+        <summary>Comparison bench: pick a measured contrast</summary>
+        <div class="body bench">
+          <p class="lead">Each case is one contrast measured over seed clusters in our sealed environment. Pick one, read its evidence, put a second case beside it, then export the pair. The export carries the data hash and claim ids, and <code>tools/check_export.py</code> checks it against the published data.</p>
+          <div class="bench-grid">
+            <fieldset class="cases">
+              <legend>Measured contrasts</legend>
+              <div id="case-list"></div>
+            </fieldset>
+            <div class="bench-main">
+              <section id="case-detail" class="case-panel" aria-live="polite" aria-labelledby="case-heading"></section>
+              <div class="compare-row">
+                <label for="compare-with">Put beside it</label>
+                <select id="compare-with"></select>
+              </div>
+              <section id="compare-detail" class="case-panel" aria-live="polite" aria-label="Compared case"></section>
+              <div class="export-row">
+                <button id="export" type="button">Export this comparison</button>
+                <p id="export-note" class="note"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <section id="chart-section" class="chart-section" aria-labelledby="chart-heading">
+        <h2 id="chart-heading">Median error on Pima by arm: fixed linear schedule, 232 runs per cell</h2>
+        <p class="lead">Absolute error of the log marginal likelihood estimate against the ground truth, on a log axis. Open ring: M = 1. Filled dot: M = 5. Our rule is the straw row.</p>
+        <div class="scroll-region" role="region" aria-label="Chart of median error by arm" tabindex="0">
+          <div id="chart"></div>
+        </div>
+        <div class="walk">
+          <button id="play" type="button">Walk through the arms</button>
+          <button id="pause" class="secondary" type="button" disabled>Pause</button>
+          <p id="playstate" class="note" aria-live="polite">Walk-through not started</p>
+        </div>
+        <ol id="walk-captions" class="walk-captions"></ol>
+      </section>
+
+      <details id="methods" class="disclosure">
+        <summary>Methods and limits</summary>
+        <div class="body">
+          <h2>Setting for every result on this page</h2>
+          <p id="setting-text"></p>
+          <h2>Limit: the Sonar ordering in this library setup, 60 seed clusters</h2>
+          <p id="limit-text"></p>
+          <h2>Not run</h2>
+          <p id="unrun-text"></p>
+        </div>
+      </details>
+
+      <details id="evidence" class="disclosure">
+        <summary>Evidence: every claim with its label and files</summary>
+        <div class="body">
+          <p class="lead">Labels say how each claim was produced. File paths point into the source package, with a JSON pointer after the hash where one applies.</p>
+          <ol id="evidence-list" class="evidence-list"></ol>
+          <p id="edits-note" class="note"></p>
+        </div>
+      </details>
+
+      <details id="sources" class="disclosure">
+        <summary>Sources and licenses</summary>
+        <div class="body">
+          <ul class="sources">
+            <li>Paper: q-Paths: Generalizing the Geometric Annealing Path using Power Means, by Masrani, Brekelmans, Bui, Nielsen, Galstyan, Ver Steeg and Wood, UAI 2021. <a href="https://arxiv.org/abs/2107.00745">arXiv abstract page</a>, license CC BY 4.0.</li>
+            <li>Code: the authors' repository <a href="https://github.com/vmasrani/qpaths_uai_2021">qpaths_uai_2021</a> at commit 6cdf838, Apache-2.0. It vendors a modified copy of <a href="https://github.com/nchopin/particles">particles</a> by Nicolas Chopin, MIT license.</li>
+            <li>Data: Sonar (Connectionist Bench, Mines vs. Rocks) from the <a href="https://archive.ics.uci.edu/dataset/151/connectionist+bench+sonar+mines+vs+rocks">UCI Machine Learning Repository</a>, CC BY 4.0, 208 rows. Pima Indians Diabetes, as bundled with particles, 768 rows; its original license was not verified.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </main>
+  <footer class="footer">
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of q-Paths: Generalizing the Geometric Annealing Path using Power Means (UAI 2021); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

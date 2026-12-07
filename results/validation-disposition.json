@@ -1,0 +1,10 @@
+{
+ "superseded": [
+  {
+   "record": "extension-validation.json",
+   "superseded_by": "amendment-2-validation.json",
+   "amendment": "AMENDMENT-2.md",
+   "reason": "The first validation failed one check: 30 evaluation results (grid and geo arms, M = 1; 18 Pima and 12 Sonar seeds) are bit-identical to released-output replay runs computed and seen before the seal, against PROTOCOL.md's statement that no cohort seed had been run. AMENDMENT-2.md records the 36 earlier runs on cohort seeds and corrects the statements; the new record checks the run outputs against that list exactly, repeats every other check, rejects 11 of 11 planted corruptions, and reports every contrast without the exposed clusters (all decisions unchanged; primary 223 clusters, mean 0.417, interval 0.344 to 0.490, loss)."
+  }
+ ]
+}

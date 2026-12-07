@@ -1,0 +1,107 @@
+{
+ "phase": "eval",
+ "out_dir": "results/eval/rerun-1",
+ "extra": [
+  "--alg1-restarts",
+  "100"
+ ],
+ "timeout": 3600,
+ "cells": [
+  {
+   "dataset": "pima",
+   "moves": 1,
+   "arm": "fsess",
+   "seeds": "1-232"
+  },
+  {
+   "dataset": "pima",
+   "moves": 1,
+   "arm": "q:2.6842105263157894",
+   "seeds": "1-232"
+  },
+  {
+   "dataset": "pima",
+   "moves": 1,
+   "arm": "alg1",
+   "seeds": "1-232"
+  },
+  {
+   "dataset": "pima",
+   "moves": 1,
+   "arm": "geo",
+   "seeds": "1-232"
+  },
+  {
+   "dataset": "pima",
+   "moves": 5,
+   "arm": "fsess",
+   "seeds": "1-232"
+  },
+  {
+   "dataset": "pima",
+   "moves": 5,
+   "arm": "q:2.6842105263157894",
+   "seeds": "1-232"
+  },
+  {
+   "dataset": "pima",
+   "moves": 5,
+   "arm": "alg1",
+   "seeds": "1-232"
+  },
+  {
+   "dataset": "pima",
+   "moves": 5,
+   "arm": "geo",
+   "seeds": "1-232"
+  },
+  {
+   "dataset": "sonar",
+   "moves": 1,
+   "arm": "fsess",
+   "seeds": "1-60"
+  },
+  {
+   "dataset": "sonar",
+   "moves": 1,
+   "arm": "q:2.473684210526316",
+   "seeds": "1-60"
+  },
+  {
+   "dataset": "sonar",
+   "moves": 1,
+   "arm": "alg1",
+   "seeds": "1-60"
+  },
+  {
+   "dataset": "sonar",
+   "moves": 1,
+   "arm": "geo",
+   "seeds": "1-60"
+  },
+  {
+   "dataset": "sonar",
+   "moves": 5,
+   "arm": "fsess",
+   "seeds": "1-60"
+  },
+  {
+   "dataset": "sonar",
+   "moves": 5,
+   "arm": "q:2.473684210526316",
+   "seeds": "1-60"
+  },
+  {
+   "dataset": "sonar",
+   "moves": 5,
+   "arm": "alg1",
+   "seeds": "1-60"
+  },
+  {
+   "dataset": "sonar",
+   "moves": 5,
+   "arm": "geo",
+   "seeds": "1-60"
+  }
+ ]
+}

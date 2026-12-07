@@ -1,0 +1,40 @@
+{
+ "phase": "replay",
+ "out_dir": "results/baseline/replay-1",
+ "extra": [
+  "--alg1-restarts",
+  "500"
+ ],
+ "cells": [
+  {
+   "dataset": "sonar",
+   "moves": 1,
+   "arm": "released:q_init_fixed_beta:20",
+   "seeds": "0,20,40"
+  },
+  {
+   "dataset": "pima",
+   "moves": 1,
+   "arm": "released:fixed:20",
+   "seeds": "0,20,40,60,80,100,120,140,160,180"
+  },
+  {
+   "dataset": "pima",
+   "moves": 1,
+   "arm": "released:fixed:2.6842105263157894",
+   "seeds": "0,2,5,8,10,13,16,18,21,24"
+  },
+  {
+   "dataset": "sonar",
+   "moves": 1,
+   "arm": "released:fixed:20",
+   "seeds": "0,20,40,60,80,100,120,140,160,180"
+  },
+  {
+   "dataset": "sonar",
+   "moves": 1,
+   "arm": "released:fixed:2.473684210526316",
+   "seeds": "0,2,4,7,9,12,14,17,19,22"
+  }
+ ]
+}

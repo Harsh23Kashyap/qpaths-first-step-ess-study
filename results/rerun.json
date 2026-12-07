@@ -1,0 +1,37 @@
+{
+ "label": "clean rerun",
+ "environment": "the sealed environment/.venv (uv.lock), no rebuild; PYTHONDONTWRITEBYTECODE=1, python -B, PYTHONPYCACHEPREFIX and NUMBA_CACHE_DIR set to empty directories",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./private/rerun-1-nocache/pycache NUMBA_CACHE_DIR=./private/rerun-1-nocache/numba ./environment/.venv/bin/python -B ./src/run_plan.py ./results/plans/eval-rerun-1.json (exit 0; queued 05:35:41, started 05:43:25, finished 06:12:58; log results/plans/eval-rerun-1.attempt2.log)",
+  "cd . && PYTHONDONTWRITEBYTECODE=1 environment/.venv/bin/python -B validate/compare_rerun.py results/eval/run-1 results/eval/rerun-1 src/eval_plan.json results/rerun.json <commands>"
+ ],
+ "original": "results/eval/run-1",
+ "rerun": "results/eval/rerun-1",
+ "compared": [
+  "every run: log_z, err, code_delta, q, ess_fraction, exponents, finite",
+  "primary endpoint mean and decision"
+ ],
+ "excluded_fields": [
+  "cpu_seconds",
+  "receipt seconds",
+  "progress.jsonl timestamps"
+ ],
+ "tolerances": {
+  "log_z": 1e-09,
+  "primary_mean": 1e-09,
+  "fallback_primary_mean": 0.02,
+  "fallback": "same decision"
+ },
+ "n_runs_compared": 2336,
+ "max_log_z_gap": 0.0,
+ "primary": {
+  "original": 0.4195535893755108,
+  "rerun": 0.4195535893755108,
+  "gap": 0.0,
+  "decision_original": "loss",
+  "decision_rerun": "loss"
+ },
+ "rule_applied": "exact",
+ "matched": true,
+ "differences": []
+}

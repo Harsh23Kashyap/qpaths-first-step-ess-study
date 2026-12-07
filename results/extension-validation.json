@@ -1,0 +1,328 @@
+{
+ "validator": "validate/validate_eval.py",
+ "label": "separately implemented local validation",
+ "run_dir": "results/eval/run-1",
+ "inputs": {
+  "PROTOCOL.md": "83884d6378e82c0be645d45f1f4c0ced8440b04e1dc0fa7e1b64aa2a08da11a8",
+  "results/freeze.json": "406ecb2272d15b4b289edd9579d3c5ef71992afbb54f633b507c5fa6a6c41b8c",
+  "src/eval_plan.json": "a784b7bad48a070d2d4d830fbd812465b9bcf25437e616ec48e0a837b5165011",
+  "results/eval/run-1/analysis.json": "4cedebe5dd5b31b0ce762a3ca93fa35da86b394a15bdd1c946117ba76b4a2dbe",
+  "results/eval/run-1/pima-M1-fsess.jsonl": "fd6a0ba1cfffc019073576e364613e0b6c847a8dc27cc6fad6d4db7cadf31e3c",
+  "results/eval/run-1/receipts/pima-M1-fsess.json.gz": "72367f65d1b556eee0a755eddd4ad7b863ea5549c0266719d99cecbf0387ffac",
+  "results/eval/run-1/pima-M1-q_2.6842105263157894.jsonl": "5edb61da5ea8acda4dd4c1304a13cc923f42a8ef72b81213a49e2403fd8c3c12",
+  "results/eval/run-1/receipts/pima-M1-q_2.6842105263157894.json.gz": "e2842d2b29b964eb97b410be77103f328d717d2a927b4694b2f4aaf61f4f43b0",
+  "results/eval/run-1/pima-M1-alg1.jsonl": "0104689662aae1285762e3176e193db1d53c91bbb546c31bcb2efd4d0ffea8fa",
+  "results/eval/run-1/receipts/pima-M1-alg1.json.gz": "910b7f9978232a23b013e6ccfec7d4951223be033803e4c2c87f85de28d93496",
+  "results/eval/run-1/pima-M1-geo.jsonl": "24e447350f6cfdc1d25432ab0c6fa1a26d8ed68e5d7d620a7bff712ee78499c6",
+  "results/eval/run-1/receipts/pima-M1-geo.json.gz": "d9f778088b7448fef52f4d7b84df84754f05e5bd93c3e5dd923a1760d0067d84",
+  "results/eval/run-1/pima-M5-fsess.jsonl": "ef9d1f9612c579ee72203484e58611a99c0721f04f14196dc28e555b5ecb79c5",
+  "results/eval/run-1/receipts/pima-M5-fsess.json.gz": "d9f2bc0ba15c649b4e3c6ce2f94a56d02905e17bffa7cfd99efb881ff2c5761d",
+  "results/eval/run-1/pima-M5-q_2.6842105263157894.jsonl": "c64c2a5015e06394a867cc44de500f223f0723ed3b8b74780507ce6991c7b17d",
+  "results/eval/run-1/receipts/pima-M5-q_2.6842105263157894.json.gz": "785fbc821aa097975409220d2398aa5629a0b778e6640819346c187a4db53e24",
+  "results/eval/run-1/pima-M5-alg1.jsonl": "0493f75cd51a9b7260c5a3749f2064ea55d907225cc5fe10e79a1ba3b7c931f4",
+  "results/eval/run-1/receipts/pima-M5-alg1.json.gz": "fdde6e863464a074d2f3ddc089676308f7db113ecf07fe665c2fa5b54e6d771d",
+  "results/eval/run-1/pima-M5-geo.jsonl": "5fb4c200d77d6d7002d186ba1c1319b80a8f67ce8c77d195bd5be756b60ba139",
+  "results/eval/run-1/receipts/pima-M5-geo.json.gz": "7a29c66b16ded279a3b7cba03383d90049ebcf0d742a45d60730d3b667a81332",
+  "results/eval/run-1/sonar-M1-fsess.jsonl": "fed727677f86a1af62c9c260132d4db9175652361632268dbfac635237121694",
+  "results/eval/run-1/receipts/sonar-M1-fsess.json.gz": "a29933f70f06a96c921c53a9cfc3dc0a1dc6e0eb3dfc50f98c26f72f48d69dd1",
+  "results/eval/run-1/sonar-M1-q_2.473684210526316.jsonl": "9b468b02eae45230bc336e2845dba4c131e11d24dd0502b70bffd5fff02c8249",
+  "results/eval/run-1/receipts/sonar-M1-q_2.473684210526316.json.gz": "044bdfe8d8dab8ceae1e2c489ab164c4c6b2c726306047f79697bb325e752717",
+  "results/eval/run-1/sonar-M1-alg1.jsonl": "71522877e21e4848e745eb8db55e7130f572ae1510910aa53c826fa27e57f8b7",
+  "results/eval/run-1/receipts/sonar-M1-alg1.json.gz": "f1d662907ac8531e0a0dbd90bda0135c6e0f888337137ee86dd69d563a2bb6f9",
+  "results/eval/run-1/sonar-M1-geo.jsonl": "e92ac4d58f96403d90ae9cb2383745e179b2cce770eb0ff23cfb4ff75df550a1",
+  "results/eval/run-1/receipts/sonar-M1-geo.json.gz": "6626b788b276bf69ced31211da561e70432b668abb22dfb2caa0c244eb97e132",
+  "results/eval/run-1/sonar-M5-fsess.jsonl": "37b76341d086ccb664173d4dee1399eb4e839873305ed139953bcbef36a6dc6a",
+  "results/eval/run-1/receipts/sonar-M5-fsess.json.gz": "ab2c67405cb3d0210a0df54d17cab5b157ecf9ba5f474c7e311f4455f506bb87",
+  "results/eval/run-1/sonar-M5-q_2.473684210526316.jsonl": "3fefbe6d38ac5b05309c9081cdd4a61576a0eb28c990d786eb8b7fe4baee9ec4",
+  "results/eval/run-1/receipts/sonar-M5-q_2.473684210526316.json.gz": "f9d6020c3b9c1bd53e60df9a2c27924e6df3a1f45fa0ad9cf462d27af883505d",
+  "results/eval/run-1/sonar-M5-alg1.jsonl": "283a2ccc14817ea1021755118618e55ac880ba036ec81371e8636d71641381ab",
+  "results/eval/run-1/receipts/sonar-M5-alg1.json.gz": "8489a21224f2d2f10c4c6d99a514589fd040e5e466cd0cdd5934bf89fff24ca0",
+  "results/eval/run-1/sonar-M5-geo.jsonl": "c49e1ae9d3c17534bd48e7992234da61bdeb63fd808471e820c08928a8bda68f",
+  "results/eval/run-1/receipts/sonar-M5-geo.json.gz": "ca5b4ed9e7b9c3726e479609e8de6107082397a8bf8c2985f4480eb6767d6e9c"
+ },
+ "passed": false,
+ "checks": [
+  {
+   "name": "sealed files unchanged since the seal",
+   "ok": true,
+   "detail": "9 files match freeze.json"
+  },
+  {
+   "name": "run counts and seed sets per cell match the plan",
+   "ok": true,
+   "detail": "16 cells, 2336 runs"
+  },
+  {
+   "name": "total runs match analysis.json n_records",
+   "ok": true,
+   "detail": "2336 recomputed, 2336 reported"
+  },
+  {
+   "name": "per-run identities (ERR, ground truth, schedule, q(delta), arm deltas, ESS range)",
+   "ok": true,
+   "detail": "every run"
+  },
+  {
+   "name": "failed or non-finite primary-arm runs at most 2 percent",
+   "ok": true,
+   "detail": "0 failed runs overall; primary-arm fraction 0.0"
+  },
+  {
+   "name": "cell n, median ERR, ESS and delta medians match analysis.json",
+   "ok": true,
+   "detail": "16 cells x 5 fields"
+  },
+  {
+   "name": "every contrast (mean, interval, ratio, clusters, discordant pairs, decision) matches analysis.json",
+   "ok": true,
+   "detail": "11 contrasts"
+  },
+  {
+   "name": "primary cohort is Pima seeds 1 to 232, 232 clusters, no cluster dropped",
+   "ok": true,
+   "detail": "232 clusters, dropped []"
+  },
+  {
+   "name": "precision floor: primary half-width at most 0.15",
+   "ok": true,
+   "detail": "half-width 0.07044789857124072"
+  },
+  {
+   "name": "discordant-pair floor: at least 10 primary clusters with |D| >= ln 1.25",
+   "ok": true,
+   "detail": "185 of 232"
+  },
+  {
+   "name": "mechanism construction: fsess median first-step ESS fraction on Pima within 0.50 +/- 0.01",
+   "ok": true,
+   "detail": "median 0.5000000002244576 over 464 runs; reported 0.5000000002244576"
+  },
+  {
+   "name": "lever: grid median first-step ESS fraction on Pima is outside 0.4 to 0.6",
+   "ok": true,
+   "detail": "median 0.0002668680980733173 over 464 runs"
+  },
+  {
+   "name": "every run seed is in the protocol cohort and outside the development slice",
+   "ok": true,
+   "detail": "Pima 1 to 232, Sonar 1 to 60"
+  },
+  {
+   "name": "one successful receipt per cell, command matching the cell",
+   "ok": true,
+   "detail": "16 receipts"
+  },
+  {
+   "name": "no evaluation-cohort result was computed before the seal (PROTOCOL.md, Status at registration: nothing in the cohort has been run by any arm)",
+   "ok": false,
+   "detail": "32 earlier local runs use a cohort seed; 30 of them have a log Z bit-identical to an evaluation run: results/baseline/replay-1/pima-M1-released_fixed_2.6842105263157894.jsonl -> q:2.6842105263157894 M1; results/baseline/replay-1/pima-M1-released_fixed_20.jsonl -> geo M1; results/baseline/replay-1/sonar-M1-released_fixed_2.473684210526316.jsonl -> q:2.473684210526316 M1; results/baseline/replay-1/sonar-M1-released_fixed_20.jsonl -> geo M1"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: seed-to-result mapping rotated in the Pima M1 fsess cell",
+   "rejected": true,
+   "caught_by": [
+    "every contrast (mean, interval, ratio, clusters, discordant pairs, decision) matches analysis.json"
+   ]
+  },
+  {
+   "name": "score change: one Pima grid log Z moved by 0.5, err left as is",
+   "rejected": true,
+   "caught_by": [
+    "per-run identities (ERR, ground truth, schedule, q(delta), arm deltas, ESS range)",
+    "every contrast (mean, interval, ratio, clusters, discordant pairs, decision) matches analysis.json"
+   ]
+  },
+  {
+   "name": "score change: one Pima fsess log Z moved by 2.0 with err recomputed",
+   "rejected": true,
+   "caught_by": [
+    "cell n, median ERR, ESS and delta medians match analysis.json",
+    "every contrast (mean, interval, ratio, clusters, discordant pairs, decision) matches analysis.json"
+   ]
+  },
+  {
+   "name": "membership change: one Pima M5 fsess run dropped",
+   "rejected": true,
+   "caught_by": [
+    "run counts and seed sets per cell match the plan",
+    "total runs match analysis.json n_records",
+    "cell n, median ERR, ESS and delta medians match analysis.json",
+    "every contrast (mean, interval, ratio, clusters, discordant pairs, decision) matches analysis.json",
+    "primary cohort is Pima seeds 1 to 232, 232 clusters, no cluster dropped"
+   ]
+  },
+  {
+   "name": "membership change: a Sonar run moved to seed 61, outside the cohort",
+   "rejected": true,
+   "caught_by": [
+    "run counts and seed sets per cell match the plan",
+    "every contrast (mean, interval, ratio, clusters, discordant pairs, decision) matches analysis.json",
+    "every run seed is in the protocol cohort and outside the development slice"
+   ]
+  },
+  {
+   "name": "label flip: fsess and grid results swapped for Pima seed 1 at M = 1",
+   "rejected": true,
+   "caught_by": [
+    "per-run identities (ERR, ground truth, schedule, q(delta), arm deltas, ESS range)",
+    "cell n, median ERR, ESS and delta medians match analysis.json",
+    "every contrast (mean, interval, ratio, clusters, discordant pairs, decision) matches analysis.json"
+   ]
+  },
+  {
+   "name": "label flip: Pima M5 fsess and grid files swapped",
+   "rejected": true,
+   "caught_by": [
+    "run counts and seed sets per cell match the plan",
+    "cell n, median ERR, ESS and delta medians match analysis.json",
+    "mechanism construction: fsess median first-step ESS fraction on Pima within 0.50 +/- 0.01"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.4195535893755108,
+  "primary_ci95": [
+   0.34910569080427006,
+   0.4900014879467515
+  ],
+  "primary_error_ratio": 1.5212822874376886,
+  "primary_decision": "loss",
+  "primary_n_clusters": 232,
+  "primary_n_discordant": 185,
+  "contrasts": {
+   "primary fsess vs grid": {
+    "n_clusters": 232,
+    "mean": 0.4195535893755108,
+    "ci95": [
+     0.34910569080427006,
+     0.4900014879467515
+    ],
+    "decision": "loss",
+    "n_discordant": 185
+   },
+   "fsess vs alg1 pima": {
+    "n_clusters": 232,
+    "mean": -1.609281938806317,
+    "ci95": [
+     -1.7175781567061483,
+     -1.5009857209064859
+    ],
+    "decision": "win",
+    "n_discordant": 232
+   },
+   "fsess vs alg1 sonar": {
+    "n_clusters": 60,
+    "mean": 0.4913414039566268,
+    "ci95": [
+     0.35231735571657385,
+     0.6303654521966797
+    ],
+    "decision": "loss",
+    "n_discordant": 37
+   },
+   "fsess vs geo pima": {
+    "n_clusters": 232,
+    "mean": -2.8682881108552336,
+    "ci95": [
+     -2.9127588420629973,
+     -2.82381737964747
+    ],
+    "decision": "win",
+    "n_discordant": 232
+   },
+   "fsess vs geo sonar": {
+    "n_clusters": 60,
+    "mean": 1.5379154797045262,
+    "ci95": [
+     1.2634054439033755,
+     1.812425515505677
+    ],
+    "decision": "loss",
+    "n_discordant": 59
+   },
+   "grid vs geo pima": {
+    "n_clusters": 232,
+    "mean": -3.2878417002307447,
+    "ci95": [
+     -3.3571724312116396,
+     -3.21851096924985
+    ],
+    "decision": "win",
+    "n_discordant": 232
+   },
+   "grid vs geo sonar": {
+    "n_clusters": 60,
+    "mean": 1.3115028695458912,
+    "ci95": [
+     1.032429683178551,
+     1.5905760559132314
+    ],
+    "decision": "loss",
+    "n_discordant": 56
+   },
+   "alg1 vs geo pima": {
+    "n_clusters": 232,
+    "mean": -1.2590061720489172,
+    "ci95": [
+     -1.347285379685976,
+     -1.1707269644118583
+    ],
+    "decision": "win",
+    "n_discordant": 206
+   },
+   "alg1 vs geo sonar": {
+    "n_clusters": 60,
+    "mean": 1.0465740757478994,
+    "ci95": [
+     0.7462441835638509,
+     1.3469039679319479
+    ],
+    "decision": "loss",
+    "n_discordant": 48
+   },
+   "fsess vs grid pima": {
+    "n_clusters": 232,
+    "mean": 0.4195535893755108,
+    "ci95": [
+     0.34910569080427006,
+     0.4900014879467515
+    ],
+    "decision": "loss",
+    "n_discordant": 185
+   },
+   "fsess vs grid sonar": {
+    "n_clusters": 60,
+    "mean": 0.2264126101586353,
+    "ci95": [
+     0.1647095757915176,
+     0.288115644525753
+    ],
+    "decision": "loss",
+    "n_discordant": 18
+   }
+  },
+  "sensitivity_primary_without_exposed_pima_seeds": {
+   "excluded_seeds": [
+    2,
+    5,
+    8,
+    10,
+    13,
+    16,
+    18,
+    21,
+    24
+   ],
+   "n_clusters": 223,
+   "mean": 0.4170334606298852,
+   "ci95": [
+    0.3443143794420428,
+    0.48975254181772765
+   ],
+   "decision": "loss"
+  }
+ },
+ "not_checked": "the SMC estimates themselves are not re-derived (PROTOCOL.md, Validation scope)"
+}

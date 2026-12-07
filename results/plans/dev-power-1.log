@@ -1,0 +1,12 @@
+pima-M1-geo: ok in 10.038 s
+pima-M1-q_2.6842105263157894: ok in 7.655 s
+pima-M1-q_2.473684210526316: ok in 10.114 s
+pima-M5-geo: ok in 18.172 s
+pima-M5-q_2.6842105263157894: ok in 23.033 s
+pima-M5-q_2.473684210526316: ok in 17.735 s
+sonar-M1-geo: ok in 6.061 s
+sonar-M1-q_2.6842105263157894: ok in 6.804 s
+sonar-M1-q_2.473684210526316: ok in 7.59 s
+sonar-M5-geo: ok in 9.331 s
+sonar-M5-q_2.6842105263157894: ok in 9.735 s
+sonar-M5-q_2.473684210526316: ok in 10.817 s

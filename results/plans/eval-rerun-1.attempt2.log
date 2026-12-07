@@ -1,0 +1,17 @@
+pima-M1-fsess: ok in 71.691 s
+pima-M1-q_2.6842105263157894: ok in 85.082 s
+pima-M1-alg1: ok in 139.122 s
+pima-M1-geo: ok in 54.999 s
+pima-M5-fsess: ok in 298.543 s
+pima-M5-q_2.6842105263157894: ok in 294.985 s
+pima-M5-alg1: ok in 333.358 s
+pima-M5-geo: ok in 242.298 s
+sonar-M1-fsess: ok in 18.184 s
+sonar-M1-q_2.473684210526316: ok in 17.419 s
+sonar-M1-alg1: ok in 37.687 s
+sonar-M1-geo: ok in 16.927 s
+sonar-M5-fsess: ok in 36.804 s
+sonar-M5-q_2.473684210526316: ok in 33.508 s
+sonar-M5-alg1: ok in 56.695 s
+sonar-M5-geo: ok in 35.625 s
+exit 0

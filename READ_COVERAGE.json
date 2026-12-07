@@ -1,0 +1,132 @@
+{
+ "paper": {
+  "title": "q-Paths: Generalizing the Geometric Annealing Path using Power Means",
+  "version": "arXiv 2107.00745v1",
+  "url": "https://arxiv.org/abs/2107.00745",
+  "pdf_sha256": "bb1ef6817556ae34f9729a2f48560fbad0049aa2031ba00498621fbc1acdb9a4"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 Background",
+  "3 q-Paths from Power Means",
+  "4 q-Likelihood Ratio Exponential Families",
+  "5 Variational Representations",
+  "7 Experiments (7.1 Sequential Monte Carlo in Bayesian Inference, including Numerical Stability, Sensitivity to q, Heuristic for Choosing q)",
+  "7.2 Evaluating Generative Models using AIS (read, not reproduced)",
+  "8 Conclusion",
+  "Appendix G Experimental Details (Algorithm 1, G.1 Sequential Monte Carlo)"
+ ],
+ "pages_total": 21,
+ "pages_read": 9,
+ "pages_skimmed": 12,
+ "pages_read_list": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  20
+ ],
+ "pages_skimmed_list": [
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  21
+ ],
+ "figures_total": 11,
+ "tables_total": 2,
+ "figures_inspected": [
+  "Figure 4 (page 5, rendered as an image)",
+  "Table 1 (page 6, rendered as an image)",
+  "Figure 6 (page 7, rendered as an image)",
+  "Algorithm 1 (page 20, rendered as an image)",
+  "Figure 1, Figure 2, Figure 3, Figure 5, Figure 7 (captions and extracted text only)"
+ ],
+ "code": {
+  "repo": "https://github.com/vmasrani/qpaths_uai_2021",
+  "commit": "6cdf83828845f13b20d8d8ae91035b01520d284a",
+  "license": "Apache-2.0",
+  "files_read": [
+   {
+    "path": "README.md",
+    "lines": 20
+   },
+   {
+    "path": "smc/readme.md",
+    "lines": 37
+   },
+   {
+    "path": "smc/main.py",
+    "lines": 117
+   },
+   {
+    "path": "smc/src/ssm_sampler_experiments.py",
+    "lines": 125
+   },
+   {
+    "path": "smc/src/qhelpers.py",
+    "lines": 105
+   },
+   {
+    "path": "smc/src/assertions.py",
+    "lines": 9
+   },
+   {
+    "path": "smc/src/particles/smc_samplers.py",
+    "lines": 126
+   },
+   {
+    "path": "toy/readme.md",
+    "lines": 15
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "smc/src/particles/smc_samplers.py lines 1-574 and 701-814",
+   "reason": "vendored particles code (MIT) outside the tempering classes; read lines 575-700 only"
+  },
+  {
+   "path": "smc/src/particles/ (other modules)",
+   "reason": "vendored particles library (MIT); used as is, not part of the q-path change"
+  },
+  {
+   "path": "ais/",
+   "reason": "Section 7.2 AIS on a TVO-trained Omniglot VAE; not the reproduced result"
+  },
+  {
+   "path": "toy/src/",
+   "reason": "toy path visualisations (Figures 2, 3, 5, 6); not the reproduced result"
+  },
+  {
+   "path": "visualizations/",
+   "reason": "plotting notebooks; not needed to compute Table 1"
+  },
+  {
+   "path": "https://github.com/vmasrani/machine_learning_helpers",
+   "reason": "no LICENSE file found; README only; helpers to be reimplemented"
+  }
+ ],
+ "open_questions": [
+  "In AdaptiveTempering.logG the next temperature in the adaptive schedule is found with qdiff at its default q = 1, so the ESS target is met for geometric-path weights while the incremental weights use the q-path; does the ADA block of Table 1 change if the search uses the q-path weights?",
+  "With adaptive modes that contain 'q_init', q is learned at t = 0 after new_q and old_q were already set, so the first incremental weight uses the previous q while the Metropolis move targets the new q; does this bias the log marginal likelihood estimate in the Q-PATH (ESS) column?",
+  "Figure 4 does not name its dataset in the caption; its ground-truth line sits near -390, close to the Pima constant -391.494 in smc/main.py. Confirm from the code or the plotting notebook.",
+  "Table 1 reports values in parentheses next to each median error; the caption read does not say what they are (spread across seeds is likely but unconfirmed).",
+  "Section 7.1 gives Pima as D = 8 and Appendix G as D = 9 (Sonar D = 61 in both); check whether the loader adds an intercept column.",
+  "The ground-truth log marginal likelihoods are hard-coded in smc/main.py (pima -391.4943977001596, sonar -123.66725198734291); the paper says they come from 50k particles and 20 move steps. Recompute or reuse?",
+  "The README example passes adaptive=fixed_beta, which is not in the config comment's list ['fixed', 'beta', 'q_init', 'q_init_fixed_beta'] and works only because the code tests substrings ('fixed' in args.adaptive)."
+ ]
+}

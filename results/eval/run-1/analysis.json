@@ -1,0 +1,243 @@
+{
+ "n_records": 2336,
+ "n_failed_or_nonfinite": 0,
+ "cells": {
+  "pima M1 alg1": {
+   "n": 232,
+   "median_err": 60.6043295245336,
+   "median_first_step_ess": 0.00011299427492218461,
+   "median_min_step_ess": 0.00011244673397334768,
+   "median_code_delta": 4.151073502444362
+  },
+  "pima M1 fsess": {
+   "n": 232,
+   "median_err": 12.887009915342674,
+   "median_first_step_ess": 0.5000000002244576,
+   "median_min_step_ess": 0.032741599076181946,
+   "median_code_delta": 2.425535040185755
+  },
+  "pima M1 geo": {
+   "n": 232,
+   "median_err": 162.47951683581948,
+   "median_first_step_ess": 0.00011180968916604681,
+   "median_min_step_ess": 0.00011180968916604681,
+   "median_code_delta": 20.0
+  },
+  "pima M1 q:2.6842105263157894": {
+   "n": 232,
+   "median_err": 10.271290529469269,
+   "median_first_step_ess": 0.0002668680980733173,
+   "median_min_step_ess": 0.0002668680980733173,
+   "median_code_delta": 2.6842105263157894
+  },
+  "pima M5 alg1": {
+   "n": 232,
+   "median_err": 29.698795094796253,
+   "median_first_step_ess": 0.00011299427492218461,
+   "median_min_step_ess": 0.00011299427492218461,
+   "median_code_delta": 4.151073502444362
+  },
+  "pima M5 fsess": {
+   "n": 232,
+   "median_err": 7.828212344175057,
+   "median_first_step_ess": 0.5000000002244576,
+   "median_min_step_ess": 0.0301127662683524,
+   "median_code_delta": 2.425535040185755
+  },
+  "pima M5 geo": {
+   "n": 232,
+   "median_err": 162.4798081998265,
+   "median_first_step_ess": 0.00011180968916604681,
+   "median_min_step_ess": 0.00011180968916604681,
+   "median_code_delta": 20.0
+  },
+  "pima M5 q:2.6842105263157894": {
+   "n": 232,
+   "median_err": 4.3640141651232796,
+   "median_first_step_ess": 0.0002668680980733173,
+   "median_min_step_ess": 0.0002668680980733173,
+   "median_code_delta": 2.6842105263157894
+  },
+  "sonar M1 alg1": {
+   "n": 60,
+   "median_err": 62.76674358386752,
+   "median_first_step_ess": 0.00011966473884696943,
+   "median_min_step_ess": 0.00011966473884696943,
+   "median_code_delta": 3.8504854459081646
+  },
+  "sonar M1 fsess": {
+   "n": 60,
+   "median_err": 95.31973822180555,
+   "median_first_step_ess": 0.49999999999986683,
+   "median_min_step_ess": 0.0012559006101854034,
+   "median_code_delta": 2.010414966460309
+  },
+  "sonar M1 geo": {
+   "n": 60,
+   "median_err": 25.050033466920816,
+   "median_first_step_ess": 0.00011864356007180813,
+   "median_min_step_ess": 0.00011864356007180813,
+   "median_code_delta": 20.0
+  },
+  "sonar M1 q:2.473684210526316": {
+   "n": 60,
+   "median_err": 79.84638273970961,
+   "median_first_step_ess": 0.0001587779359050077,
+   "median_min_step_ess": 0.0001587779359050077,
+   "median_code_delta": 2.473684210526316
+  },
+  "sonar M5 alg1": {
+   "n": 60,
+   "median_err": 83.3436995665579,
+   "median_first_step_ess": 0.00011966473884696943,
+   "median_min_step_ess": 0.00011966473884696943,
+   "median_code_delta": 3.8504854459081646
+  },
+  "sonar M5 fsess": {
+   "n": 60,
+   "median_err": 98.53418953257761,
+   "median_first_step_ess": 0.49999999999986683,
+   "median_min_step_ess": 0.0009350499638588128,
+   "median_code_delta": 2.010414966460309
+  },
+  "sonar M5 geo": {
+   "n": 60,
+   "median_err": 25.04998354697731,
+   "median_first_step_ess": 0.00011864356007180813,
+   "median_min_step_ess": 0.00011864356007180813,
+   "median_code_delta": 20.0
+  },
+  "sonar M5 q:2.473684210526316": {
+   "n": 60,
+   "median_err": 89.31859955884262,
+   "median_first_step_ess": 0.0001587779359050077,
+   "median_min_step_ess": 0.0001587779359050077,
+   "median_code_delta": 2.473684210526316
+  }
+ },
+ "contrasts": {
+  "primary fsess vs grid": {
+   "n_clusters": 232,
+   "mean_log_ratio": 0.4195535893755108,
+   "ci95": [
+    0.34910569080427006,
+    0.4900014879467515
+   ],
+   "ratio": 1.5212822874376886,
+   "decision": "treatment worse",
+   "n_discordant": 185,
+   "failed_fraction": 0.0,
+   "mechanism_fsess_median_first_step_ess": 0.5000000002244576
+  },
+  "fsess vs alg1 pima": {
+   "n_clusters": 232,
+   "mean_log_ratio": -1.609281938806317,
+   "ci95": [
+    -1.7175781567061483,
+    -1.5009857209064859
+   ],
+   "ratio": 0.2000311971584604,
+   "decision": "treatment better",
+   "n_discordant": 232
+  },
+  "fsess vs alg1 sonar": {
+   "n_clusters": 60,
+   "mean_log_ratio": 0.4913414039566268,
+   "ci95": [
+    0.35231735571657385,
+    0.6303654521966797
+   ],
+   "ratio": 1.6345072846141508,
+   "decision": "treatment worse",
+   "n_discordant": 37
+  },
+  "fsess vs geo pima": {
+   "n_clusters": 232,
+   "mean_log_ratio": -2.8682881108552336,
+   "ci95": [
+    -2.9127588420629973,
+    -2.82381737964747
+   ],
+   "ratio": 0.05679607198413616,
+   "decision": "treatment better",
+   "n_discordant": 232
+  },
+  "fsess vs geo sonar": {
+   "n_clusters": 60,
+   "mean_log_ratio": 1.5379154797045262,
+   "ci95": [
+    1.2634054439033755,
+    1.812425515505677
+   ],
+   "ratio": 4.654876965206908,
+   "decision": "treatment worse",
+   "n_discordant": 59
+  },
+  "grid vs geo pima": {
+   "n_clusters": 232,
+   "mean_log_ratio": -3.2878417002307447,
+   "ci95": [
+    -3.3571724312116396,
+    -3.21851096924985
+   ],
+   "ratio": 0.03733434120224876,
+   "decision": "treatment better",
+   "n_discordant": 232
+  },
+  "grid vs geo sonar": {
+   "n_clusters": 60,
+   "mean_log_ratio": 1.3115028695458908,
+   "ci95": [
+    1.0324296831785507,
+    1.590576055913231
+   ],
+   "ratio": 3.711747795324797,
+   "decision": "treatment worse",
+   "n_discordant": 56
+  },
+  "alg1 vs geo pima": {
+   "n_clusters": 232,
+   "mean_log_ratio": -1.2590061720489172,
+   "ci95": [
+    -1.347285379685976,
+    -1.1707269644118583
+   ],
+   "ratio": 0.28393606992784975,
+   "decision": "treatment better",
+   "n_discordant": 206
+  },
+  "alg1 vs geo sonar": {
+   "n_clusters": 60,
+   "mean_log_ratio": 1.0465740757478994,
+   "ci95": [
+    0.7462441835638509,
+    1.3469039679319479
+   ],
+   "ratio": 2.8478777727232703,
+   "decision": "treatment worse",
+   "n_discordant": 48
+  },
+  "fsess vs grid pima": {
+   "n_clusters": 232,
+   "mean_log_ratio": 0.4195535893755108,
+   "ci95": [
+    0.34910569080427006,
+    0.4900014879467515
+   ],
+   "ratio": 1.5212822874376886,
+   "decision": "treatment worse",
+   "n_discordant": 185
+  },
+  "fsess vs grid sonar": {
+   "n_clusters": 60,
+   "mean_log_ratio": 0.2264126101586353,
+   "ci95": [
+    0.1647095757915176,
+    0.288115644525753
+   ],
+   "ratio": 1.2540930100558145,
+   "decision": "treatment worse",
+   "n_discordant": 18
+  }
+ }
+}

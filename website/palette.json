@@ -1,0 +1,26 @@
+{
+ "pairs": [
+  {"name": "light body text on paper", "fg": "#1c2327", "bg": "#f3f5f5", "kind": "text"},
+  {"name": "light body text on raised panel", "fg": "#1c2327", "bg": "#fbfcfc", "kind": "text"},
+  {"name": "light secondary text on paper", "fg": "#47535a", "bg": "#f3f5f5", "kind": "text"},
+  {"name": "light secondary text on raised panel", "fg": "#47535a", "bg": "#fbfcfc", "kind": "text"},
+  {"name": "light straw label text on paper", "fg": "#6b4e2b", "bg": "#f3f5f5", "kind": "text"},
+  {"name": "light straw label text on raised panel", "fg": "#6b4e2b", "bg": "#fbfcfc", "kind": "text"},
+  {"name": "light straw accent mark on paper", "fg": "#a98560", "bg": "#f3f5f5", "kind": "ui"},
+  {"name": "light straw accent mark on raised panel", "fg": "#a98560", "bg": "#fbfcfc", "kind": "ui"},
+  {"name": "light control border on raised panel", "fg": "#6c787f", "bg": "#fbfcfc", "kind": "ui"},
+  {"name": "light chart ink mark on raised panel", "fg": "#1c2327", "bg": "#fbfcfc", "kind": "ui"},
+  {"name": "light button text on ink button", "fg": "#fbfcfc", "bg": "#1c2327", "kind": "text"},
+  {"name": "dark body text on paper", "fg": "#e5e9eb", "bg": "#14191c", "kind": "text"},
+  {"name": "dark body text on raised panel", "fg": "#e5e9eb", "bg": "#1c2327", "kind": "text"},
+  {"name": "dark secondary text on paper", "fg": "#a7b2b8", "bg": "#14191c", "kind": "text"},
+  {"name": "dark secondary text on raised panel", "fg": "#a7b2b8", "bg": "#1c2327", "kind": "text"},
+  {"name": "dark straw label text on paper", "fg": "#d2b38c", "bg": "#14191c", "kind": "text"},
+  {"name": "dark straw label text on raised panel", "fg": "#d2b38c", "bg": "#1c2327", "kind": "text"},
+  {"name": "dark straw accent mark on paper", "fg": "#c9a67c", "bg": "#14191c", "kind": "ui"},
+  {"name": "dark straw accent mark on raised panel", "fg": "#c9a67c", "bg": "#1c2327", "kind": "ui"},
+  {"name": "dark control border on raised panel", "fg": "#7f8c93", "bg": "#1c2327", "kind": "ui"},
+  {"name": "dark chart ink mark on raised panel", "fg": "#e5e9eb", "bg": "#1c2327", "kind": "ui"},
+  {"name": "dark button text on light button", "fg": "#14191c", "bg": "#e5e9eb", "kind": "text"}
+ ]
+}

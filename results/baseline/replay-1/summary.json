@@ -1,0 +1,73 @@
+{
+ "per_run": [
+  {
+   "seed": 0,
+   "delta_ours": 3.6552355003172536,
+   "delta_released": 4.053348366895421,
+   "log_z_ours": -53.35474084405586,
+   "log_z_released": -288.770901935898,
+   "abs_diff_delta": 0.3981128665781677,
+   "abs_diff_log_z": 235.41616109184213
+  },
+  {
+   "seed": 20,
+   "delta_ours": 3.7093935246422545,
+   "delta_released": 3.7295329327501525,
+   "log_z_ours": -51.09564071010276,
+   "log_z_released": -431.7383463007071,
+   "abs_diff_delta": 0.02013940810789805,
+   "abs_diff_log_z": 380.64270559060435
+  },
+  {
+   "seed": 40,
+   "delta_ours": 3.833300391454876,
+   "delta_released": 4.345137602578634,
+   "log_z_ours": -107.1069856148186,
+   "log_z_released": -349.548065857458,
+   "abs_diff_delta": 0.5118372111237584,
+   "abs_diff_log_z": 242.44108024263943
+  }
+ ],
+ "cells": [
+  {
+   "file": "pima-M1-released_fixed_20.jsonl",
+   "n_runs": 10,
+   "median_ours": 161.0900971816988,
+   "median_released": 79.02461356533178,
+   "abs_diff_median": 82.06548361636703,
+   "mean_abs_dev_ours": 44.305557382498655,
+   "median_abs_dev_ours": 34.23894539270344,
+   "mad_released": 39.09640294411665
+  },
+  {
+   "file": "pima-M1-released_fixed_2.6842105263157894.jsonl",
+   "n_runs": 10,
+   "median_ours": 10.763791293938539,
+   "median_released": 10.774172771126786,
+   "abs_diff_median": 0.01038147718824689,
+   "mean_abs_dev_ours": 2.229875412640547,
+   "median_abs_dev_ours": 1.553283000189822,
+   "mad_released": 2.303630141877721
+  },
+  {
+   "file": "sonar-M1-released_fixed_20.jsonl",
+   "n_runs": 10,
+   "median_ours": 45.57758414990455,
+   "median_released": 228.69615564229017,
+   "abs_diff_median": 183.11857149238563,
+   "mean_abs_dev_ours": 15.957870865988877,
+   "median_abs_dev_ours": 8.225904143554175,
+   "mad_released": 80.9047474446711
+  },
+  {
+   "file": "sonar-M1-released_fixed_2.473684210526316.jsonl",
+   "n_runs": 10,
+   "median_ours": 82.26684727064767,
+   "median_released": 93.33382854856524,
+   "abs_diff_median": 11.066981277917563,
+   "mean_abs_dev_ours": 10.951757039317457,
+   "median_abs_dev_ours": 4.081484097402807,
+   "mad_released": 15.79344171837152
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+# Structural numbers shown on the page that are not results
+# arXiv identifier of the paper
+2107
+# license version, CC BY 4.0
+4.0
+# log-axis tick on the chart
+100

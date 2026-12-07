@@ -1,0 +1,78 @@
+{
+ "phase": "dev",
+ "out_dir": "results/dev/power-1",
+ "cells": [
+  {
+   "dataset": "pima",
+   "moves": 1,
+   "arm": "geo",
+   "seeds": "9001-9010"
+  },
+  {
+   "dataset": "pima",
+   "moves": 1,
+   "arm": "q:2.6842105263157894",
+   "seeds": "9001-9010"
+  },
+  {
+   "dataset": "pima",
+   "moves": 1,
+   "arm": "q:2.473684210526316",
+   "seeds": "9001-9010"
+  },
+  {
+   "dataset": "pima",
+   "moves": 5,
+   "arm": "geo",
+   "seeds": "9001-9010"
+  },
+  {
+   "dataset": "pima",
+   "moves": 5,
+   "arm": "q:2.6842105263157894",
+   "seeds": "9001-9010"
+  },
+  {
+   "dataset": "pima",
+   "moves": 5,
+   "arm": "q:2.473684210526316",
+   "seeds": "9001-9010"
+  },
+  {
+   "dataset": "sonar",
+   "moves": 1,
+   "arm": "geo",
+   "seeds": "9001-9010"
+  },
+  {
+   "dataset": "sonar",
+   "moves": 1,
+   "arm": "q:2.6842105263157894",
+   "seeds": "9001-9010"
+  },
+  {
+   "dataset": "sonar",
+   "moves": 1,
+   "arm": "q:2.473684210526316",
+   "seeds": "9001-9010"
+  },
+  {
+   "dataset": "sonar",
+   "moves": 5,
+   "arm": "geo",
+   "seeds": "9001-9010"
+  },
+  {
+   "dataset": "sonar",
+   "moves": 5,
+   "arm": "q:2.6842105263157894",
+   "seeds": "9001-9010"
+  },
+  {
+   "dataset": "sonar",
+   "moves": 5,
+   "arm": "q:2.473684210526316",
+   "seeds": "9001-9010"
+  }
+ ]
+}

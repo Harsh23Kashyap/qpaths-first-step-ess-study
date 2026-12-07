@@ -1,0 +1,99 @@
+{
+ "released_source": "results/baseline/replay-1/summary.json (values read from df.pkl)",
+ "stacks": {
+  "current": {
+   "returncode": 0,
+   "seconds": 31.212,
+   "versions": {
+    "python": "3.12.13",
+    "machine": "arm64",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+   },
+   "per_run": [
+    {
+     "seed": 0,
+     "error": null,
+     "delta": 3.6552355003172536,
+     "delta_released": 4.053348366895421,
+     "log_z": -53.35474084405586,
+     "log_z_released": -288.770901935898,
+     "abs_diff_delta": 0.3981128665781677,
+     "abs_diff_log_z": 235.41616109184213,
+     "ess_first": 1.6547909963817198
+    },
+    {
+     "seed": 20,
+     "error": null,
+     "delta": 3.7093935246422545,
+     "delta_released": 3.7295329327501525,
+     "log_z": -51.09564071010276,
+     "log_z_released": -431.7383463007071,
+     "abs_diff_delta": 0.02013940810789805,
+     "abs_diff_log_z": 380.64270559060435,
+     "ess_first": 3.6489221585533076
+    },
+    {
+     "seed": 40,
+     "error": null,
+     "delta": 3.833300391454876,
+     "delta_released": 4.345137602578634,
+     "log_z": -107.1069856148186,
+     "log_z_released": -349.548065857458,
+     "abs_diff_delta": 0.5118372111237584,
+     "abs_diff_log_z": 242.44108024263943,
+     "ess_first": 1.1377657746131584
+    }
+   ],
+   "matched_within_tolerance": 0,
+   "of": 3
+  },
+  "stack-2021": {
+   "returncode": 0,
+   "seconds": 142.315,
+   "versions": {
+    "python": "3.8.20",
+    "machine": "x86_64",
+    "numpy": "1.19.5",
+    "scipy": "1.5.4"
+   },
+   "per_run": [
+    {
+     "seed": 0,
+     "error": null,
+     "delta": 4.253948589966546,
+     "delta_released": 4.053348366895421,
+     "log_z": -289.35083515252575,
+     "log_z_released": -288.770901935898,
+     "abs_diff_delta": 0.2006002230711248,
+     "abs_diff_log_z": 0.5799332166277509,
+     "ess_first": 3.0653355243283773
+    },
+    {
+     "seed": 20,
+     "error": null,
+     "delta": 4.094028689231471,
+     "delta_released": 3.7295329327501525,
+     "log_z": -430.7326880975636,
+     "log_z_released": -431.7383463007071,
+     "abs_diff_delta": 0.36449575648131827,
+     "abs_diff_log_z": 1.0056582031435255,
+     "ess_first": 1.0137973617484493
+    },
+    {
+     "seed": 40,
+     "error": null,
+     "delta": 4.345120374438314,
+     "delta_released": 4.345137602578634,
+     "log_z": -349.664161241177,
+     "log_z_released": -349.548065857458,
+     "abs_diff_delta": 1.722814032056874e-05,
+     "abs_diff_log_z": 0.11609538371897088,
+     "ess_first": 1.1601046269092898
+    }
+   ],
+   "matched_within_tolerance": 0,
+   "of": 3
+  }
+ }
+}

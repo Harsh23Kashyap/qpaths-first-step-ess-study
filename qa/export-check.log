@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/qpath-contrast-pima-rule-grid-vs-sonar-rule-grid.json"
+exit 0
+export check PASS (2 case(s), claims C2, C3, C4, C8)
+

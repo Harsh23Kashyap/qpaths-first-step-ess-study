@@ -1,0 +1,15 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-02T04:43:16+0530",
+ "files": {
+  "PROTOCOL.md": "83884d6378e82c0be645d45f1f4c0ced8440b04e1dc0fa7e1b64aa2a08da11a8",
+  "environment/pyproject.toml": "c11491816f7b4ad664d0bf31d5cab3810379510fb9eed3a61f39f5a22ca20a1b",
+  "environment/uv.lock": "4e1b1da67e4ef748e331cc21c5d7bf4b1684d3d38d26e11c9626db6b529912bb",
+  "src/analyze.py": "bdcac4f6841f6bcc370b2d0f9009b068347ce904067da6edd2522d214556bf2f",
+  "src/eval_plan.json": "a784b7bad48a070d2d4d830fbd812465b9bcf25437e616ec48e0a837b5165011",
+  "src/qpaths_run.py": "1d38dedcb164957e2bad488ce8a86d4c0845a706a1da0f3b4e885c7e50021fc8",
+  "src/qpaths_shims/ml_helpers.py": "5afea8b2f4bd24c0e3ef604fa11d045ce8c7718207c531867bc0c2db2db866e3",
+  "src/run_plan.py": "11a1451cb35fcfe21e957536b8bb4fa02783401dd61584fbfc1383047fce5787",
+  "tests/test_qpaths_run.py": "17a7a0bc7d32b166ef28c46c149a524ef69dc44b3a10dee8874749e14a7e581a"
+ }
+}

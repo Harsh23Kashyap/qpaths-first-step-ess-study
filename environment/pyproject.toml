@@ -1,0 +1,15 @@
+[project]
+name = "qpaths-smc-env"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "numba",
+    "tqdm",
+    "pytest",
+]
+
+[tool.uv]
+package = false

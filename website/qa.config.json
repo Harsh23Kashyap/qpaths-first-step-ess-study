@@ -1,0 +1,18 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["qpath-bench"],
+  "steps": [
+    {"name": "pick Sonar rule against grid", "actions": [{"click": "label[for=case-sonar-rule-grid]"}], "expect": [{"text": ["#case-detail", "Sonar, fixed linear schedule, this library setup, 60 seed clusters"]}, {"text": ["#case-detail", "1\\.25"]}]},
+    {"name": "compare with the Pima primary", "actions": [{"select": ["#compare-with", "pima-rule-grid"]}], "expect": [{"text": ["#compare-detail", "1\\.52"]}, {"text": ["#compare-detail", "0\\.349 to 0\\.490"]}]},
+    {"name": "saved case button opens the primary", "actions": [{"click": "#open-case"}], "expect": [{"text": ["#case-detail", "Pima, fixed linear schedule, 232 seed clusters"]}]},
+    {"name": "open methods", "actions": [{"click": "#methods summary"}], "expect": [{"visible": "#methods #setting-text"}, {"text": ["#setting-text", "768"]}]},
+    {"name": "open evidence", "actions": [{"click": "#evidence summary"}], "expect": [{"count": ["#evidence-list li", 15]}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"before": [{"select": ["#compare-with", "sonar-rule-grid"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

@@ -1,0 +1,32 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./src/run_plan.py ./src/eval_plan.json",
+ "started": "2026-12-02T04:55:25+0530",
+ "finished": "2026-12-02T05:23:11+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/eval/run-1/pima-M1-alg1.jsonl",
+  "results/eval/run-1/pima-M1-fsess.jsonl",
+  "results/eval/run-1/pima-M1-geo.jsonl",
+  "results/eval/run-1/pima-M1-q_2.6842105263157894.jsonl",
+  "results/eval/run-1/pima-M5-alg1.jsonl",
+  "results/eval/run-1/pima-M5-fsess.jsonl",
+  "results/eval/run-1/pima-M5-geo.jsonl",
+  "results/eval/run-1/pima-M5-q_2.6842105263157894.jsonl",
+  "results/eval/run-1/progress.jsonl",
+  "results/eval/run-1/sonar-M1-alg1.jsonl",
+  "results/eval/run-1/sonar-M1-fsess.jsonl",
+  "results/eval/run-1/sonar-M1-geo.jsonl",
+  "results/eval/run-1/sonar-M1-q_2.473684210526316.jsonl",
+  "results/eval/run-1/sonar-M5-alg1.jsonl",
+  "results/eval/run-1/sonar-M5-fsess.jsonl",
+  "results/eval/run-1/sonar-M5-geo.jsonl",
+  "results/eval/run-1/sonar-M5-q_2.473684210526316.jsonl",
+  "results/eval/run-1/analysis.json"
+ ],
+ "receipts": 16,
+ "runs": 2336,
+ "runs_with_error": 0,
+ "amendment": "AMENDMENT-1.md",
+ "analysis_command": "environment/.venv/bin/python -W ignore src/analyze.py results/eval/run-1"
+}
