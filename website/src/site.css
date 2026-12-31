@@ -99,7 +99,7 @@ select { background: var(--raised); color: var(--ink); border: 1px solid var(--b
 .case-evidence li + li { margin-top: 0.75rem; }
 .paths { color: var(--ink-2); font-size: 0.8rem; overflow-wrap: anywhere; }
 .compare-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 1.5rem 0 1rem; }
-.compare-row select { flex: 1 1 16rem; min-width: 0; }
+.compare-row select { flex: 1 1 16rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .export-row { margin-top: 1.5rem; }
 .export-row .note { margin-top: 0.5rem; }
 
