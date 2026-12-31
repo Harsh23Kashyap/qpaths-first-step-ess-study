@@ -1,5 +1,7 @@
 # Choosing q for q-paths from the first-step ESS: a replication and one extension
 
+[Study website](https://harsh23kashyap.github.io/qpaths-first-step-ess-study/)
+
 Built by Harsh Kashyap.
 
 An independent study of q-Paths: Generalizing the Geometric Annealing Path using Power Means (Masrani, Brekelmans, Bui, Nielsen, Galstyan, Ver Steeg, Wood; UAI 2021; arXiv 2107.00745v1); not affiliated with or endorsed by its authors.
