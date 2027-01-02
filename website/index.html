@@ -16,6 +16,7 @@
   }
 }
 </style>
+<style>.opening-jump{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:0.2em}</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -32,6 +33,7 @@
       <section class="first" aria-labelledby="title">
         <div class="first-text">
           <h1 id="title">Choosing q for a <span class="nb">q-path</span> from the first annealing step</h1>
+          <p><a class="opening-jump" href="#bench">Compare measured contrasts</a></p>
           <p class="question">Question: can q be set before the run, from the initial particles alone, and give the same error as the q that the paper picks from a grid?</p>
           <h2>What the paper reported: Table 1, linear schedule, one move per temperature</h2>
           <p>A q-path at the grid-selected q had a median error of 10.77 on Pima against 79.02 for the geometric path, and 93.33 on Sonar against 228.70, over 10 seeds with 10^4 particles.</p>
@@ -88,7 +90,7 @@
         </div>
       </details>
 
-      <details id="bench" class="disclosure" open>
+      <details id="bench" tabindex="-1" class="disclosure" open>
         <summary>Comparison bench: pick a measured contrast</summary>
         <div class="body bench">
           <p class="lead">Each case is one contrast measured over seed clusters in our sealed environment. Pick one, read its evidence, put a second case beside it, then export the pair. The export carries the data hash and claim ids, and <code>tools/check_export.py</code> checks it against the published data.</p>
